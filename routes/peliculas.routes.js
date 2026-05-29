@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const service = require('../services/peliculas.service');
+const validarJWT = require('../middlewares/validarJWT');
+
+router.use(validarJWT);
 
 // obtener todas
 router.get('/', async (req, res) => {
@@ -12,7 +15,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// peliculas/:id obtener una
+// peliculas id obtener una
 router.get('/:id', async (req, res) => {
   try {
     const pelicula = await service.getById(req.params.id);
@@ -32,7 +35,7 @@ router.post('/', async (req, res) => {
   }
 });
 
-// peliculas/:id actualizar
+// peliculas id actualizar
 router.put('/:id', async (req, res) => {
   try {
     const actualizada = await service.update(req.params.id, req.body);
@@ -42,7 +45,7 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-//peliculas/:id eliminar
+//peliculas id eliminar
 router.delete('/:id', async (req, res) => {
   try {
     const resultado = await service.remove(req.params.id);
